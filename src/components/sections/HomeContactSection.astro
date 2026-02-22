@@ -1,0 +1,25 @@
+---
+import type { SiteDictionary } from '../../i18n/dictionaries';
+import { profile } from '../../i18n/dictionaries';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section id="contact" class="editorial-grid section-space section-rule home-contact">
+  <div data-reveal>
+    <h2 class="contact-title">{dict.contact.title}</h2>
+    <p class="contact-copy">{dict.contact.intro}</p>
+  </div>
+
+  <div class="contact-row" data-reveal>
+    <a href={`mailto:${profile.email}`} class="contact-link">{profile.email}</a>
+    <div class="contact-social">
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</section>

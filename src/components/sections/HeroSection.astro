@@ -1,8 +1,6 @@
 ---
 import type { Locale } from '../../i18n';
 import type { SiteDictionary } from '../../i18n/dictionaries';
-import { localizedPath } from '../../i18n';
-import { profile } from '../../i18n/dictionaries';
 import Hero from '../three/Hero';
 
 interface Props {
@@ -11,25 +9,30 @@ interface Props {
 }
 
 const { locale, dict } = Astro.props;
-const projectsHref = localizedPath(locale, '/projects/');
-const contactHref = localizedPath(locale, '/contact/');
-const cvHref = '/cv/andres-camilo-pinto-montes-cv.pdf';
+const heroRole = locale === 'es' ? 'Analista de Datos | Estadistica' : 'Data Analyst | Statistics';
+const heroName = 'Andres Camilo';
+const heroLastName = 'Pinto Montes.';
+const heroIntro =
+  locale === 'es'
+    ? 'Transformo datos crudos en sistemas predictivos y decisiones estrategicas. Enfoque en rigor matematico, automatizacion y codigo limpio.'
+    : 'Transforming raw data into predictive systems and strategic decisions. Focus on mathematical rigor, automation, and clean code.';
 ---
 
-<section class="editorial-grid section-space">
-  <div class="hero-frame" data-reveal>
+<section class="hero-screen">
+  <div class="hero-bg">
     <Hero client:visible />
-    <div class="hero-content">
-      <span class="section-label">{dict.home.kicker}</span>
-      <h1 class="hero-title">{dict.home.title}</h1>
-      <p>{dict.home.intro}</p>
-      <p>{dict.home.subIntro}</p>
-      <p class="muted"><strong>{profile.location}</strong> · {profile.focus[locale]}</p>
-      <div class="cta-row">
-        <a href={projectsHref} class="button primary" data-astro-prefetch="hover">{dict.home.ctaProjects}</a>
-        <a href={contactHref} class="button" data-astro-prefetch="hover">{dict.home.ctaContact}</a>
-        <a href={cvHref} class="button" download>{dict.home.ctaCv}</a>
-      </div>
+    <div class="hero-overlay" />
+  </div>
+  <div class="editorial-grid hero-inner">
+    <div class="hero-content" data-reveal>
+      <span class="hero-role">{heroRole}</span>
+      <h1 class="hero-title">
+        {heroName}
+        <br />
+        <span>{heroLastName}</span>
+      </h1>
+      <p class="hero-copy">{heroIntro}</p>
+      <a class="hero-link" href="#projects">{dict.nav.projects}</a>
     </div>
   </div>
 </section>

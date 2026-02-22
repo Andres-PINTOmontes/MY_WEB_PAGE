@@ -1,5 +1,13 @@
 import { useEffect, useRef } from 'react';
 
+type Star = {
+  x: number;
+  y: number;
+  size: number;
+  alpha: number;
+  phase: number;
+};
+
 export default function HeroBasic() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -17,9 +25,7 @@ export default function HeroBasic() {
     let raf = 0;
     let width = 0;
     let height = 0;
-    let pointerX = 0.5;
-    let pointerY = 0.5;
-    let scrollOffset = 0;
+    let stars: Star[] = [];
 
     const resize = (): void => {
       const rect = canvas.getBoundingClientRect();
@@ -30,73 +36,49 @@ export default function HeroBasic() {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      stars = Array.from({ length: 320 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 1.3 + 0.25,
+        alpha: Math.random() * 0.45 + 0.1,
+        phase: Math.random() * Math.PI * 2
+      }));
     };
 
     const draw = (time: number): void => {
-      context.clearRect(0, 0, width, height);
-
-      const bg = context.createLinearGradient(0, 0, width, height);
-      bg.addColorStop(0, '#f5f2ea');
-      bg.addColorStop(1, '#edf0f3');
-      context.fillStyle = bg;
+      const gradient = context.createLinearGradient(0, 0, 0, height);
+      gradient.addColorStop(0, '#06080f');
+      gradient.addColorStop(1, '#0a0e18');
+      context.fillStyle = gradient;
       context.fillRect(0, 0, width, height);
 
-      const lines = 36;
-      context.lineWidth = 1;
-
-      for (let i = 0; i < lines; i += 1) {
-        const progress = i / (lines - 1);
-        const yBase = progress * height;
-
+      for (const star of stars) {
+        const pulse = 0.35 + Math.sin(time * 0.0011 + star.phase) * 0.25;
         context.beginPath();
-        for (let x = -16; x <= width + 16; x += 10) {
-          const wave = Math.sin(x * 0.014 + time * 0.00045 + i * 0.19 + pointerX * 2.4) * 10;
-          const drift = Math.cos(x * 0.006 + i * 0.34 + scrollOffset) * 7;
-          const y = yBase + wave + drift + (pointerY - 0.5) * 12;
-
-          if (x === -16) {
-            context.moveTo(x, y);
-          } else {
-            context.lineTo(x, y);
-          }
-        }
-
-        context.strokeStyle = `rgba(31, 58, 84, ${0.08 + progress * 0.25})`;
-        context.stroke();
+        context.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        context.fillStyle = `rgba(245, 247, 255, ${Math.max(0.05, star.alpha * pulse)})`;
+        context.fill();
       }
 
-      for (let i = 0; i < 260; i += 1) {
+      context.fillStyle = 'rgba(8, 11, 20, 0.42)';
+      for (let i = 0; i < 120; i += 1) {
         const gx = Math.random() * width;
         const gy = Math.random() * height;
-        const alpha = Math.random() * 0.03;
-        context.fillStyle = `rgba(15, 20, 25, ${alpha})`;
         context.fillRect(gx, gy, 1, 1);
       }
 
       raf = requestAnimationFrame(draw);
     };
 
-    const onPointer = (event: PointerEvent): void => {
-      pointerX = event.clientX / window.innerWidth;
-      pointerY = event.clientY / window.innerHeight;
-    };
-
-    const onScroll = (): void => {
-      scrollOffset = window.scrollY * 0.0018;
-    };
-
     resize();
     raf = requestAnimationFrame(draw);
 
     window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 

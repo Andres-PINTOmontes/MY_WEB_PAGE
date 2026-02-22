@@ -18,26 +18,32 @@ const dateFormat = new Intl.DateTimeFormat(locale === 'es' ? 'es-CO' : 'en-US', 
 });
 ---
 
-<section class="editorial-grid section-space section-rule">
+<section id="projects" class="editorial-grid section-space section-rule">
   <div data-reveal>
-    <span class="section-label">{dict.common.selected}</span>
-    <h2>{dict.home.featuredTitle}</h2>
+    <h2 class="section-heading">{dict.home.featuredTitle}</h2>
   </div>
 
-  <div class="project-list" style="margin-top: var(--space-md)">
+  <div class="project-rail">
     {projects.map((project) => (
-      <article class="project-item" data-reveal>
-        <span class="section-label">{dateFormat.format(project.data.date)}</span>
-        <h3>{project.data.title}</h3>
-        <p>{project.data.summary}</p>
-        <div class="project-meta">
-          {project.data.tags.map((tag) => (
-            <span class="tag">{tag}</span>
-          ))}
+      <article class="project-row" data-reveal>
+        <div class="project-side">
+          <span class="section-label">{dateFormat.format(project.data.date)}</span>
+          <div class="project-meta">
+            {project.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
         </div>
-        <a class="button" href={localizedPath(locale, `/projects/${project.data.translationKey}/`)} data-astro-prefetch="hover">
-          {dict.common.readCaseStudy}
-        </a>
+        <div class="project-main">
+          <h3>
+            {project.data.title}
+            <span class="project-arrow" aria-hidden="true">-&gt;</span>
+          </h3>
+          <p>{project.data.summary}</p>
+          <a class="button" href={localizedPath(locale, `/projects/${project.data.translationKey}/`)} data-astro-prefetch="hover">
+            {dict.common.readCaseStudy}
+          </a>
+        </div>
       </article>
     ))}
   </div>

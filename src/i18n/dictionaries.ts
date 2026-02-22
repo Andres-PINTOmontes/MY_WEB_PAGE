@@ -121,11 +121,11 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
       nowTitle: 'Now',
       nowBody: 'Tres frentes en paralelo para 2026:',
       nowItems: [
-        'Diseño de consultas SQL orientadas a performance y validacion de resultados.',
+        'Diseno de consultas SQL orientadas a performance y validacion de resultados.',
         'Practica de arquitectura cloud en AWS para flujos analiticos.',
         'Ruta de certificacion Databricks Data Analyst con casos del mundo real.'
       ],
-      featuredTitle: 'Casos seleccionados'
+      featuredTitle: 'Casos de Estudio'
     },
     projects: {
       title: 'Case studies',
@@ -160,7 +160,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
     },
     contact: {
       title: 'Contacto',
-      intro: 'Disponible para colaborar en analitica de datos, validacion de datasets y proyectos de ML aplicado.',
+      intro: 'Abierto a roles como Analista de Datos, Data Scientist Jr. o proyectos freelance.',
       emailLabel: 'Correo',
       phoneLabel: 'Telefono',
       linkedinLabel: 'LinkedIn',
@@ -168,7 +168,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
       availability: 'Zona horaria: Colombia (UTC-5). Respondo en 24-48h.'
     },
     footer: {
-      note: 'Diseñado y desarrollado con Astro, TypeScript y una grilla editorial propia.'
+      note: 'Disenado y desarrollado con Astro, TypeScript y una grilla editorial propia.'
     }
   },
   en: {
@@ -209,7 +209,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
         'Practicing AWS architecture patterns for analytics workloads.',
         'Preparing Databricks Data Analyst certification with real project scenarios.'
       ],
-      featuredTitle: 'Selected case studies'
+      featuredTitle: 'Case Studies'
     },
     projects: {
       title: 'Case studies',
@@ -243,8 +243,8 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
       ]
     },
     contact: {
-      title: 'Contact',
-      intro: 'Open to collaborations in analytics, dataset validation, and applied ML projects.',
+      title: 'Get in touch',
+      intro: 'Open for Data Analyst, Jr. Data Scientist roles, or freelance projects.',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       linkedinLabel: 'LinkedIn',

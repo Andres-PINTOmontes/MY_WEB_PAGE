@@ -21,20 +21,7 @@ const canonical = absoluteUrl(pathname);
 const altEs = absoluteUrl(pathForLocale(pathname, 'es'));
 const altEn = absoluteUrl(pathForLocale(pathname, 'en'));
 const ogImage = absoluteUrl(image);
-const nav = {
-  home: localizedPath(locale, '/'),
-  projects: localizedPath(locale, '/projects/'),
-  about: localizedPath(locale, '/about/'),
-  contact: localizedPath(locale, '/contact/')
-};
-
-const isCurrent = (target: string): string | undefined => {
-  if (target === nav.home) {
-    return pathname === nav.home ? 'page' : undefined;
-  }
-
-  return pathname.startsWith(target) ? 'page' : undefined;
-};
+const homeHref = localizedPath(locale, '/');
 ---
 
 <html lang={locale} dir="ltr">
@@ -43,7 +30,7 @@ const isCurrent = (target: string): string | undefined => {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#121416" />
+    <meta name="theme-color" content="#070a12" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -69,7 +56,7 @@ const isCurrent = (target: string): string | undefined => {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -80,16 +67,8 @@ const isCurrent = (target: string): string | undefined => {
 
     <header class="site-header">
       <div class="editorial-grid site-nav">
-        <a class="brand" href={nav.home}>
-          <strong>{profile.name}</strong>
-          <small>{profile.title[locale]}</small>
-        </a>
-
-        <div class="nav-links" aria-label="Primary">
-          <a href={nav.home} aria-current={isCurrent(nav.home)}>{dict.nav.home}</a>
-          <a href={nav.projects} aria-current={isCurrent(nav.projects)}>{dict.nav.projects}</a>
-          <a href={nav.about} aria-current={isCurrent(nav.about)}>{dict.nav.about}</a>
-          <a href={nav.contact} aria-current={isCurrent(nav.contact)}>{dict.nav.contact}</a>
+        <a class="brand" href={homeHref}>A. PINTO</a>
+        <div class="nav-links" aria-label="Language">
           <LanguageToggle locale={locale} pathname={pathname} />
         </div>
       </div>
@@ -101,7 +80,7 @@ const isCurrent = (target: string): string | undefined => {
 
     <footer class="site-footer">
       <div class="editorial-grid">
-        <p>{dict.footer.note}</p>
+        <p class="footer-mark">(c) {new Date().getFullYear()} | {profile.location}</p>
       </div>
     </footer>
 
