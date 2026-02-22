@@ -113,7 +113,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
     home: {
       kicker: 'Portafolio',
       title: 'Analitica aplicada con rigor estadistico.',
-      intro: 'Construyo soluciones de datos de extremo a extremo: desde limpieza y QA hasta modelos que responden preguntas de negocio.',
+      intro: 'Construyo soluciones de datos de extremo a extremo: desde limpieza y validacion hasta modelos que responden preguntas de negocio.',
       subIntro: 'Trabajo con SQL, Python y pipelines reproducibles. Hoy estoy enfocado en AWS y certificacion Databricks Data Analyst.',
       ctaProjects: 'Ver proyectos',
       ctaContact: 'Hablemos',
@@ -154,7 +154,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
         'Python, R y SQL para analitica, limpieza, modelado y validacion.',
         'Git, Jupyter y VS Code para trabajo reproducible.',
         'QGIS y Excel para analisis espacial y exploratorio.',
-        'Roboflow para anotacion, QA y curacion de datasets de vision por computador.',
+        'Modelado predictivo y evaluacion para mantenimiento industrial.',
         'Comunicacion tecnica para traducir hallazgos en decisiones.'
       ]
     },
@@ -197,7 +197,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
     home: {
       kicker: 'Portfolio',
       title: 'Applied analytics with statistical rigor.',
-      intro: 'I build end-to-end data solutions: from cleaning and QA to models that answer concrete business questions.',
+      intro: 'I build end-to-end data solutions: from cleaning and validation to models that answer concrete business questions.',
       subIntro: 'My toolkit is SQL, Python, and reproducible workflows. Right now I am focused on AWS and Databricks Data Analyst certification.',
       ctaProjects: 'View projects',
       ctaContact: 'Contact',
@@ -238,7 +238,7 @@ export const dictionaries: Record<'es' | 'en', SiteDictionary> = {
         'Python, R, and SQL for analytics, cleaning, modeling, and validation.',
         'Git, Jupyter, and VS Code for reproducible work.',
         'QGIS and Excel for spatial and exploratory analysis.',
-        'Roboflow for labeling QA and computer vision dataset curation.',
+        'Predictive modeling and evaluation for industrial maintenance.',
         'Technical communication to turn findings into decisions.'
       ]
     },

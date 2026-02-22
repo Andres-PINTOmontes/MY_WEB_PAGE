@@ -27,17 +27,6 @@ const projects = defineCollection({
     })
 });
 
-const notes = defineCollection({
-  type: 'content',
-  schema: z.object({
-    locale: z.enum(['es', 'en']),
-    title: z.string().min(1),
-    excerpt: z.string().min(1),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([])
-  })
-});
-
 const experience = defineCollection({
   type: 'content',
   schema: z.object({
@@ -55,6 +44,5 @@ const experience = defineCollection({
 
 export const collections = {
   projects,
-  notes,
   experience
 };
