@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getDictionary, localizedPath } from '../../../i18n';
+
+const locale = 'en' as const;
+const dict = getDictionary(locale);
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => data.locale === 'en');
+
+  return projects.map((project) => ({
+    params: { slug: project.data.translationKey },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const { Content } = await project.render();
+
+const alternate = (await getCollection('projects', ({ data }) => data.translationKey === project.data.translationKey && data.locale === 'es'))[0];
+const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long' });
+---
+
+<BaseLayout
+  locale={locale}
+  pathname={`/en/projects/${project.data.translationKey}/`}
+  title={`${project.data.title} | ${dict.seo.siteName}`}
+  description={project.data.summary}
+>
+  <article class="editorial-grid section-space article-shell">
+    <header class="article-lead" data-reveal>
+      <span class="section-label">{dateFormat.format(project.data.date)}</span>
+      <h1>{project.data.title}</h1>
+      <p>{project.data.summary}</p>
+      <div class="project-meta">
+        {project.data.tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+      <div class="cta-row">
+        <a href={localizedPath(locale, '/projects/')} class="button">{dict.common.backToProjects}</a>
+        {alternate && (
+          <a href={localizedPath('es', `/projects/${alternate.data.translationKey}/`)} class="button">Leer en Espanol</a>
+        )}
+      </div>
+    </header>
+
+    <div class="meta-grid" data-reveal>
+      <section class="meta-block">
+        <h3>{dict.projects.detailHeadings.stack}</h3>
+        <ul>
+          {project.data.stack.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="meta-block">
+        <h3>{dict.projects.detailHeadings.results}</h3>
+        <ul>
+          {project.data.results.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="meta-block">
+        <h3>{dict.projects.detailHeadings.learnings}</h3>
+        <ul>
+          {project.data.learnings.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="meta-block">
+        <h3>{dict.projects.detailHeadings.links}</h3>
+        <ul>
+          {project.data.links?.repo && (
+            <li>
+              <a href={project.data.links.repo} target="_blank" rel="noreferrer">Repository</a>
+            </li>
+          )}
+          {project.data.links?.external && (
+            <li>
+              <a href={project.data.links.external} target="_blank" rel="noreferrer">Project reference</a>
+            </li>
+          )}
+          {project.data.links?.demo && (
+            <li>
+              <a href={project.data.links.demo} target="_blank" rel="noreferrer">Live demo</a>
+            </li>
+          )}
+        </ul>
+      </section>
+    </div>
+
+    <section class="article-body" data-reveal>
+      <Content />
+    </section>
+  </article>
+</BaseLayout>

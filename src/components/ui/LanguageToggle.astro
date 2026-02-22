@@ -1,0 +1,30 @@
+---
+import { swapPathLocale, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+
+const { locale, pathname } = Astro.props;
+const esHref = swapPathLocale(pathname, 'es');
+const enHref = swapPathLocale(pathname, 'en');
+---
+
+<div class="lang-toggle" aria-label="Language switcher">
+  <a href={esHref} data-active={locale === 'es'} data-locale-option="es">ES</a>
+  <a href={enHref} data-active={locale === 'en'} data-locale-option="en">EN</a>
+</div>
+
+<script is:inline>
+  const links = document.querySelectorAll('[data-locale-option]');
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('preferred-locale', link.getAttribute('data-locale-option') ?? 'en');
+      } catch {
+        // ignore
+      }
+    });
+  }
+</script>

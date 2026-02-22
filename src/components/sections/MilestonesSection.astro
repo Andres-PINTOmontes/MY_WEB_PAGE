@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { SiteDictionary } from '../../i18n/dictionaries';
+
+interface Props {
+  dict: SiteDictionary;
+  milestones: CollectionEntry<'experience'>[];
+}
+
+const { dict, milestones } = Astro.props;
+---
+
+<section class="timeline" data-reveal>
+  <span class="section-label">{dict.about.milestonesTitle}</span>
+  {milestones.map((item) => (
+    <article class="timeline-item">
+      <span class="timeline-time">{item.data.timeframe}</span>
+      <h3>{item.data.role}</h3>
+      <p><strong>{item.data.organization}</strong> · {item.data.location}</p>
+      <p>{item.data.focus}</p>
+      <ul>
+        {item.data.bullets.map((bullet) => (
+          <li>{bullet}</li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</section>

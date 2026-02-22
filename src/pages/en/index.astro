@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import NowSection from '../../components/sections/NowSection.astro';
+import SelectedProjects from '../../components/sections/SelectedProjects.astro';
+import { getDictionary } from '../../i18n';
+
+const locale = 'en' as const;
+const dict = getDictionary(locale);
+
+const featuredProjects = (await getCollection('projects', ({ data }) => data.locale === locale && data.featured))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 2);
+---
+
+<BaseLayout
+  locale={locale}
+  pathname="/en/"
+  title={`Home | ${dict.seo.siteName}`}
+  description={dict.seo.defaultDescription}
+>
+  <HeroSection locale={locale} dict={dict} />
+  <NowSection dict={dict} />
+  <SelectedProjects locale={locale} dict={dict} projects={featuredProjects} />
+</BaseLayout>

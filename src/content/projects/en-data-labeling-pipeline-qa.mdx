@@ -1,0 +1,59 @@
+---
+locale: en
+translationKey: data-labeling-pipeline-qa
+title: "Data Labeling Pipeline QA - Computer Vision"
+summary: "Quality assurance workflow for computer vision labeling with Roboflow, class-balance checks, and consistency reporting."
+date: 2025-08-20
+featured: true
+tags:
+  - Data Engineering
+  - ML
+  - Automation
+stack:
+  - Roboflow
+  - Python
+  - SQL
+  - Excel
+  - Git
+links:
+  repo: "https://github.com/Andres-PINTOmontes"
+  external: "https://roboflow.com"
+results:
+  - "Batch-level QA checklist for labels and bounding boxes."
+  - "Early detection of class imbalance and annotation inconsistencies."
+  - "Periodic reports that aligned labelers and reduced rework."
+learnings:
+  - "Data governance must begin before model training."
+  - "Per-class acceptance criteria prevents systematic errors."
+  - "Combining manual review with lightweight metrics accelerates improvement cycles."
+---
+
+## Context
+
+Since August 2025 I have worked at TECDE.ia as a Data Labeler. The central challenge was maintaining consistent quality in computer vision datasets under strict delivery windows.
+
+## Approach
+
+1. Define class-specific labeling rules and edge-case handling.
+2. Batch QA in Roboflow to verify bounding boxes, overlap quality, and semantic consistency.
+3. Track class distribution to prevent severe imbalance.
+4. Publish concise reports with findings and corrective actions for the next cycle.
+
+## Technical stack and choices
+
+- **Roboflow** for annotation, dataset versioning, and QA workflows.
+- **Python** for consistency scripts and quick checks.
+- **SQL + Excel** for lightweight operational reporting.
+- **Git** for versioning checklists and annotation criteria changes.
+
+## Results
+
+- Repeatable batch QA pipeline with explicit quality gates.
+- Reduced labeling rework through structured feedback loops.
+- Better-balanced dataset foundation for CV training pipelines.
+
+## Learnings
+
+- Data quality is an ongoing practice, not a one-time phase.
+- Versioned annotation criteria improves cross-team consistency.
+- Short actionable reporting yields faster quality improvements.

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../../i18n';
+import type { SiteDictionary } from '../../i18n/dictionaries';
+import { localizedPath } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  dict: SiteDictionary;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { locale, dict, projects } = Astro.props;
+
+const dateFormat = new Intl.DateTimeFormat(locale === 'es' ? 'es-CO' : 'en-US', {
+  year: 'numeric',
+  month: 'short'
+});
+---
+
+<section class="editorial-grid section-space section-rule">
+  <div data-reveal>
+    <span class="section-label">{dict.common.selected}</span>
+    <h2>{dict.home.featuredTitle}</h2>
+  </div>
+
+  <div class="project-list" style="margin-top: var(--space-md)">
+    {projects.map((project) => (
+      <article class="project-item" data-reveal>
+        <span class="section-label">{dateFormat.format(project.data.date)}</span>
+        <h3>{project.data.title}</h3>
+        <p>{project.data.summary}</p>
+        <div class="project-meta">
+          {project.data.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+        <a class="button" href={localizedPath(locale, `/projects/${project.data.translationKey}/`)} data-astro-prefetch="hover">
+          {dict.common.readCaseStudy}
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

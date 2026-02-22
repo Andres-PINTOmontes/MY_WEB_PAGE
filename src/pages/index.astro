@@ -1,0 +1,23 @@
+---
+const fallbackLocale = 'en';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <title>Redirecting...</title>
+  </head>
+  <body>
+    <script is:inline>
+      const stored = localStorage.getItem('preferred-locale');
+      const browserLocale = navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+      const locale = stored === 'es' || stored === 'en' ? stored : browserLocale;
+      window.location.replace(`/${locale}/`);
+    </script>
+    <noscript>
+      <p>Continue to <a href={`/${fallbackLocale}/`}>/{fallbackLocale}/</a>.</p>
+    </noscript>
+  </body>
+</html>

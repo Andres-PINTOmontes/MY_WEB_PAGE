@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: andres-camilo-portfolio
+    env: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: SITE_URL
+        value: https://andres-camilo-portfolio.onrender.com

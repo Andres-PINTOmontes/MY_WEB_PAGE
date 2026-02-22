@@ -1,0 +1,27 @@
+---
+import type { SiteDictionary } from '../../i18n/dictionaries';
+
+interface Props {
+  dict: SiteDictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="editorial-grid section-space section-rule">
+  <div class="grid-two">
+    <div data-reveal>
+      <span class="section-label">{dict.home.nowTitle}</span>
+      <h2>{dict.home.nowTitle}</h2>
+      <p>{dict.home.nowBody}</p>
+    </div>
+
+    <aside class="now-panel" data-reveal>
+      <ul>
+        {dict.home.nowItems.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</section>

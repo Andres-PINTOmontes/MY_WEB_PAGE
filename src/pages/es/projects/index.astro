@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectFilters from '../../../components/ui/ProjectFilters.astro';
+import { getDictionary, localizedPath, projectTags } from '../../../i18n';
+
+const locale = 'es' as const;
+const dict = getDictionary(locale);
+
+const projects = (await getCollection('projects', ({ data }) => data.locale === locale)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const formatter = new Intl.DateTimeFormat('es-CO', {
+  year: 'numeric',
+  month: 'short'
+});
+---
+
+<BaseLayout
+  locale={locale}
+  pathname="/es/projects/"
+  title={`${dict.projects.title} | ${dict.seo.siteName}`}
+  description={dict.projects.intro}
+>
+  <section class="editorial-grid section-space">
+    <div data-reveal>
+      <span class="section-label">{dict.nav.projects}</span>
+      <h1>{dict.projects.title}</h1>
+      <p>{dict.projects.intro}</p>
+    </div>
+
+    <ProjectFilters tags={[...projectTags]} label={dict.projects.filterLabel} allLabel="Todos" />
+
+    <div class="project-list" style="margin-top: var(--space-sm)">
+      {projects.map((project) => (
+        <article class="project-item" data-reveal data-project-tags={project.data.tags.join('|')}>
+          <span class="section-label">{formatter.format(project.data.date)}</span>
+          <h2>{project.data.title}</h2>
+          <p>{project.data.summary}</p>
+          <div class="project-meta">
+            {project.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+          <a href={localizedPath(locale, `/projects/${project.data.translationKey}/`)} class="button" data-astro-prefetch="hover">
+            {dict.common.readCaseStudy}
+          </a>
+        </article>
+      ))}
+
+      <p id="project-empty-state" hidden>{dict.projects.emptyState}</p>
+    </div>
+  </section>
+</BaseLayout>

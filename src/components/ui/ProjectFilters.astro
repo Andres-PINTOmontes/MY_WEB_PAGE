@@ -1,0 +1,47 @@
+---
+interface Props {
+  tags: string[];
+  label: string;
+  allLabel: string;
+}
+
+const { tags, label, allLabel } = Astro.props;
+---
+
+<section class="section-rule" data-reveal>
+  <span class="section-label">{label}</span>
+  <div class="filter-row" id="project-filter-row">
+    <button class="filter-button" type="button" data-filter="all" aria-pressed="true">{allLabel}</button>
+    {tags.map((tag) => (
+      <button class="filter-button" type="button" data-filter={tag} aria-pressed="false">{tag}</button>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  const row = document.getElementById('project-filter-row');
+  if (row) {
+    const buttons = row.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('[data-project-tags]');
+    const emptyState = document.getElementById('project-empty-state');
+
+    const update = (filter) => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const tags = (card.getAttribute('data-project-tags') || '').split('|');
+        const show = filter === 'all' || tags.includes(filter);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (emptyState) emptyState.hidden = visible !== 0;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        update(button.getAttribute('data-filter') || 'all');
+      });
+    });
+  }
+</script>

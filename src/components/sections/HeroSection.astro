@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../../i18n';
+import type { SiteDictionary } from '../../i18n/dictionaries';
+import { localizedPath } from '../../i18n';
+import { profile } from '../../i18n/dictionaries';
+import Hero from '../three/Hero';
+
+interface Props {
+  locale: Locale;
+  dict: SiteDictionary;
+}
+
+const { locale, dict } = Astro.props;
+const projectsHref = localizedPath(locale, '/projects/');
+const contactHref = localizedPath(locale, '/contact/');
+const cvHref = '/cv/andres-camilo-pinto-montes-cv.pdf';
+---
+
+<section class="editorial-grid section-space">
+  <div class="hero-frame" data-reveal>
+    <Hero client:visible />
+    <div class="hero-content">
+      <span class="section-label">{dict.home.kicker}</span>
+      <h1 class="hero-title">{dict.home.title}</h1>
+      <p>{dict.home.intro}</p>
+      <p>{dict.home.subIntro}</p>
+      <p class="muted"><strong>{profile.location}</strong> · {profile.focus[locale]}</p>
+      <div class="cta-row">
+        <a href={projectsHref} class="button primary" data-astro-prefetch="hover">{dict.home.ctaProjects}</a>
+        <a href={contactHref} class="button" data-astro-prefetch="hover">{dict.home.ctaContact}</a>
+        <a href={cvHref} class="button" download>{dict.home.ctaCv}</a>
+      </div>
+    </div>
+  </div>
+</section>

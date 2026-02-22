@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopyField from '../../components/ui/CopyField';
+import { getDictionary } from '../../i18n';
+import { profile } from '../../i18n/dictionaries';
+
+const locale = 'es' as const;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  pathname="/es/contact/"
+  title={`${dict.contact.title} | ${dict.seo.siteName}`}
+  description={dict.contact.intro}
+>
+  <section class="editorial-grid section-space grid-two">
+    <div data-reveal>
+      <span class="section-label">{dict.nav.contact}</span>
+      <h1>{dict.contact.title}</h1>
+      <p>{dict.contact.intro}</p>
+      <p class="muted" style="margin-top: var(--space-sm)">{dict.contact.availability}</p>
+    </div>
+
+    <div class="contact-grid" data-reveal>
+      <CopyField
+        client:load
+        label={dict.contact.emailLabel}
+        value={profile.email}
+        href={`mailto:${profile.email}`}
+        copyLabel={dict.common.copy}
+        copiedLabel={dict.common.copied}
+      />
+      <CopyField
+        client:load
+        label={dict.contact.phoneLabel}
+        value={profile.phone}
+        href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+        copyLabel={dict.common.copy}
+        copiedLabel={dict.common.copied}
+      />
+      <div class="copy-line">
+        <strong>{dict.contact.linkedinLabel}:</strong>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedin}</a>
+      </div>
+      <div class="copy-line">
+        <strong>{dict.contact.githubLabel}:</strong>
+        <a href={profile.github} target="_blank" rel="noreferrer">{profile.github}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+locale: es
+translationKey: predictive-maintenance-industrial-ml
+title: "Predictive Maintenance - Industrial ML"
+summary: "Modelo de prediccion de fallos para mantenimiento industrial con enfoque en interpretabilidad y decision operativa."
+date: 2025-03-14
+featured: true
+tags:
+  - ML
+  - Statistics
+  - Automation
+stack:
+  - Python
+  - pandas
+  - scikit-learn
+  - Jupyter
+  - SQL
+links:
+  repo: "https://github.com/Andres-PINTOmontes"
+  external: "https://www.databricks.com"
+results:
+  - "Estandarizacion de un pipeline de EDA y preparacion de datos reutilizable por lote."
+  - "Modelos de regresion y clustering para priorizar activos con mayor riesgo de fallo."
+  - "Reporte tecnico con recomendaciones de mantenimiento preventivo orientadas a costo-riesgo."
+learnings:
+  - "Un baseline simple y bien validado suele ganar frente a modelos complejos sin trazabilidad."
+  - "La calidad de variables historicas define mas del 80% del rendimiento final."
+  - "Comunicar incertidumbre fue clave para alinear expectativas de negocio."
+---
+
+## Contexto
+
+En marzo de 2025 trabaje en un proyecto academico aplicado a mantenimiento industrial. El problema era claro: los equipos se intervenian por calendario y no por riesgo real, elevando costos por paradas no planificadas.
+
+## Enfoque
+
+1. Auditoria inicial de fuentes para detectar inconsistencias entre logs operativos y registros de mantenimiento.
+2. EDA para identificar variables con mayor relacion con fallos: ciclos de trabajo, horas acumuladas y patrones de vibracion.
+3. Entrenamiento de un baseline de regresion para estimar probabilidad de fallo y clustering para agrupar activos por perfil de riesgo.
+4. Validacion cruzada y revision con criterio estadistico antes de publicar recomendaciones.
+
+## Stack y decisiones tecnicas
+
+- **Python + pandas** para limpieza e imputacion de faltantes.
+- **scikit-learn** para modelos comparables y explicables.
+- **SQL** para trazabilidad de extracciones y chequeos de consistencia.
+- **Jupyter** para iteracion rapida y documentacion tecnica.
+
+## Resultados
+
+- Se definio un esquema de priorizacion para mantenimiento preventivo con criterios cuantificables.
+- Se redujo el ruido de variables no informativas despues de limpieza e imputacion.
+- El equipo obtuvo una base reproducible para mejorar el modelo en siguientes iteraciones.
+
+## Aprendizajes
+
+- La explicabilidad del modelo fue tan importante como el score.
+- El trabajo inicial de QA de datos ahorro tiempo en etapas de modelado.
+- Estandarizar metricas de evaluacion desde el inicio evita discusiones ambiguas al cierre.

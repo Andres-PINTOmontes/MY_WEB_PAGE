@@ -1,0 +1,59 @@
+---
+locale: en
+translationKey: predictive-maintenance-industrial-ml
+title: "Predictive Maintenance - Industrial ML"
+summary: "Failure prediction workflow for industrial maintenance focused on interpretability and operational decisions."
+date: 2025-03-14
+featured: true
+tags:
+  - ML
+  - Statistics
+  - Automation
+stack:
+  - Python
+  - pandas
+  - scikit-learn
+  - Jupyter
+  - SQL
+links:
+  repo: "https://github.com/Andres-PINTOmontes"
+  external: "https://www.databricks.com"
+results:
+  - "A reusable EDA and feature-preparation pipeline for recurring maintenance batches."
+  - "Regression and clustering models to prioritize high-risk assets."
+  - "Technical report with preventive maintenance recommendations based on cost-risk tradeoffs."
+learnings:
+  - "A validated simple baseline often beats complex models without traceability."
+  - "Historical feature quality drives most downstream model performance."
+  - "Communicating uncertainty was critical for stakeholder alignment."
+---
+
+## Context
+
+In March 2025 I worked on an applied academic project for industrial maintenance. The challenge: maintenance actions were calendar-driven instead of risk-driven, increasing unplanned downtime costs.
+
+## Approach
+
+1. Source audit to identify inconsistencies between operation logs and maintenance records.
+2. EDA to detect high-signal variables such as machine cycles, accumulated hours, and vibration patterns.
+3. Baseline regression model for failure propensity plus clustering to segment assets by risk profile.
+4. Cross-validation and statistical review before sharing recommendations.
+
+## Technical stack and choices
+
+- **Python + pandas** for cleaning and missing value strategies.
+- **scikit-learn** for transparent and comparable modeling.
+- **SQL** for extraction traceability and consistency checks.
+- **Jupyter** for quick iteration and technical reporting.
+
+## Results
+
+- Defined a preventive maintenance prioritization scheme with measurable criteria.
+- Reduced noise from weak features after focused cleaning and imputation.
+- Delivered a reproducible baseline for future model upgrades.
+
+## Learnings
+
+- Model explainability mattered as much as score optimization.
+- Early data QA saved substantial time in modeling stages.
+- Standardized evaluation metrics prevented ambiguity at project closure.
